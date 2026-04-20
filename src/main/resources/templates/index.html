@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SAES</title>
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition sidebar-mini"> <div class="wrapper">
+
+    <h1>SAES</h1><br>
+
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex" th:if="${session.usuario != null}">
+        <div class="info">
+            <a href="#" class="d-block">
+                <i class="fas fa-user mr-2"></i>
+                <span th:text="${session.usuario.nombre}">Usuario Gp</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="info">
+            <p class="text-white" th:text="${session.usuario.nombre}"></p>
+
+            <a th:href="@{/auth/logout}" class="btn btn-danger btn-sm">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </a>
+        </div>
+    </div>
+    <br>
+    <nav>
+        <a href="/maestros" class="btn btn-app"><i class="fas fa-user-tie"></i> Maestros</a><br><br>
+        <a href="/materias" class="btn btn-app"><i class="fas fa-book"></i> Materias</a>
+    </nav>
+
+    <br><br>
+    <a href="/estadisticas" class="btn btn-info">Ver estadísticas</a>
+
+</div>
+
+<script src="/plugins/jquery/jquery.min.js"></script>
+<script src="/dist/js/adminlte.min.js"></script>
+</body>
+</html>
